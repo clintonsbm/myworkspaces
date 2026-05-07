@@ -1,31 +1,20 @@
 {
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "myworkspaces",
-  "title": "MyWorkspaces",
-  "description": "adasdsad",
-  "icon": "extension-icon.png",
-  "author": "clintonsbm",
-  "owner": "j-tecj-h",
-  "platforms": [
-    "macOS",
-    "Windows"
-  ],
-  "categories": [
-    "Applications"
-  ],
+  "description": "Automatically organize app windows on the screen",
   "license": "MIT",
-  "commands": [
-    {
-      "name": "asdasdasd",
-      "title": "asdasdasd",
-      "subtitle": "asdasd",
-      "description": "asdasd",
-      "mode": "no-view"
-    }
-  ],
+  "owner": "a-gente",
+  "scripts": {
+    "dev": "ray develop",
+    "lint": "ray lint",
+    "fix-lint": "ray lint --fix",
+    "build": "ray build",
+    "publish": "npx @raycast/api@latest publish",
+    "prepublishOnly": "echo \"\\n\\nIt seems like you are trying to publish the Raycast extension to npm.\\n\\nIf you did intend to publish it to npm, remove the \\`prepublishOnly\\` script and rerun \\`npm publish\\` again.\\nIf you wanted to publish it to the Raycast Store instead, use \\`npm run publish\\` instead.\\n\\n\" && exit 1"
+  },
   "dependencies": {
-    "@raycast/api": "^1.104.15",
-    "@raycast/utils": "^1.17.0"
+    "@raycast/api": "^1.103.0",
+    "@raycast/utils": "^2.2.1"
   },
   "devDependencies": {
     "@raycast/eslint-config": "^2.0.4",
@@ -35,12 +24,38 @@
     "prettier": "^3.5.3",
     "typescript": "^5.8.2"
   },
-  "scripts": {
-    "build": "ray build",
-    "dev": "ray develop",
-    "fix-lint": "ray lint --fix",
-    "lint": "ray lint",
-    "prepublishOnly": "echo \"\\n\\nIt seems like you are trying to publish the Raycast extension to npm.\\n\\nIf you did intend to publish it to npm, remove the \\`prepublishOnly\\` script and rerun \\`npm publish\\` again.\\nIf you wanted to publish it to the Raycast Store instead, use \\`npm run publish\\` instead.\\n\\n\" && exit 1",
-    "publish": "npx @raycast/api@latest publish"
-  }
+  "icon": "extension-icon.png",
+  "commands": [
+    {
+      "name": "capture-workspace",
+      "title": "Capture Workspace",
+      "description": "Captures the current window layout and saves it as a named workspace.",
+      "mode": "view",
+      "subtitle": "Save current window layout"
+    },
+    {
+      "name": "manage-workspaces",
+      "title": "Manage Workspaces",
+      "description": "View, apply, rename, or delete saved workspaces.",
+      "mode": "view",
+      "subtitle": "Apply, rename, or delete workspaces"
+    },
+    {
+      "name": "apply-workspace",
+      "title": "Apply Workspace",
+      "description": "Quickly apply a saved workspace to restore your window layout.",
+      "mode": "view",
+      "subtitle": "Restore a saved window layout"
+    }
+  ],
+  "title": "MyWorkspaces",
+  "author": "clintonsbm",
+  "platforms": [
+    "Windows",
+    "macOS"
+  ],
+  "categories": [
+    "Applications",
+    "Productivity"
+  ]
 }
